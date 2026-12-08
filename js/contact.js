@@ -2,7 +2,7 @@
 (() => {
   "use strict";
 
-  const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=256702982003";
+  const WHATSAPP_URL = "https://api.whatsapp.com/send?phone=256702082003";
 
   const form = document.querySelector("#contact-form");
   if (!form) {
