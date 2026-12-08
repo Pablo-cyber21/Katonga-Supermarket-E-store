@@ -1,0 +1,225 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Confirm your Katonga Supermarket hostel order and get your pickup pass."
+    >
+    <meta name="theme-color" content="#2E1065">
+    <title>Checkout &amp; Pickup | Katonga Supermarket</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/checkout.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/checkout.js" defer></script>
+  </head>
+  <body>
+    <!-- Checkout sections: student details, order summary, and pickup pass. -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Katonga Supermarket home">
+          <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+          <span class="visually-hidden">Katonga Supermarket</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="store.html">Store</a>
+          <a href="checkout.html" aria-current="page">Checkout</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-status" aria-label="Your account">
+          <span class="status-pill status-pill--wallet" data-wallet-balance>
+            Wallet: UGX 25,000
+          </span>
+          <span class="status-pill" data-cart-count>Cart: 0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content checkout-main">
+      <section class="checkout-heading" aria-labelledby="checkout-title">
+        <p class="eyebrow">Checkout &amp; pickup</p>
+        <h1 class="page-title" id="checkout-title">Your essentials are sorted.</h1>
+        <p class="page-intro">
+          Confirm your order. Bring your pickup ID to Katonga Supermarket at Nkozi - Katonga Hostel.
+        </p>
+      </section>
+
+      <ol class="checkout-steps" aria-label="Checkout steps">
+        <li class="checkout-step checkout-step--complete"><span>1</span> Basket</li>
+        <li class="checkout-step checkout-step--current" aria-current="step"><span>2</span> Payment</li>
+        <li class="checkout-step"><span>3</span> Pickup</li>
+      </ol>
+
+      <div class="checkout-layout">
+        <div class="checkout-main-column">
+          <form class="checkout-card student-form" id="checkout-form">
+            <div class="card-heading">
+              <h2>Student details</h2>
+              <p>Save these with your order.</p>
+            </div>
+
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="student-name">Full name</label>
+                <input
+                  id="student-name"
+                  name="studentName"
+                  type="text"
+                  autocomplete="name"
+                  placeholder="Your full name"
+                  required
+                >
+              </div>
+              <div class="form-field">
+                <label for="student-phone">Phone / WhatsApp</label>
+                <input
+                  id="student-phone"
+                  name="studentPhone"
+                  type="tel"
+                  autocomplete="tel"
+                  placeholder="+256 7XX XXX XXX"
+                  required
+                >
+              </div>
+              <div class="form-field form-field--wide">
+                <label for="student-room">Hostel &amp; room</label>
+                <input
+                  id="student-room"
+                  name="studentRoom"
+                  type="text"
+                  autocomplete="address-line2"
+                  placeholder="Katonga Hostel · Room B12"
+                  required
+                >
+              </div>
+            </div>
+
+            <fieldset class="payment-options">
+              <legend>Payment method</legend>
+              <div class="payment-options__choices">
+                <label class="payment-choice">
+                  <input type="radio" name="paymentMethod" value="wallet" checked>
+                  <span>Hostel Wallet</span>
+                </label>
+                <label class="payment-choice">
+                  <input type="radio" name="paymentMethod" value="mobile-money">
+                  <span>Mobile Money</span>
+                </label>
+                <label class="payment-choice">
+                  <input type="radio" name="paymentMethod" value="cash">
+                  <span>Cash</span>
+                </label>
+              </div>
+            </fieldset>
+
+            <div class="payment-notice" id="payment-notice" aria-live="polite">
+              <strong>Pay with Hostel Wallet</strong>
+              <span>Your available wallet balance will be checked before payment.</span>
+            </div>
+
+            <p class="form-feedback" id="checkout-feedback" role="status" aria-live="polite"></p>
+
+            <div class="form-actions">
+              <a class="text-action" href="store.html">← Back to store</a>
+              <button class="button" id="place-order-button" type="submit">
+                Confirm Order &amp; Pay
+              </button>
+            </div>
+            <p class="form-note">
+              Mobile Money and cash orders are requests for payment at the store;
+              this demo does not process external payments.
+            </p>
+          </form>
+
+          <section class="checkout-card order-summary" aria-labelledby="summary-title">
+            <div class="card-heading card-heading--spread">
+              <div>
+                <h2 id="summary-title">Order summary</h2>
+                <p id="summary-count">Loading your basket...</p>
+              </div>
+            </div>
+            <div class="summary-items" id="summary-items" aria-live="polite"></div>
+            <div class="summary-totals">
+              <div><span>Hostel pickup</span><strong>Free</strong></div>
+              <div class="summary-total"><span>Total</span><strong id="summary-total">UGX 0</strong></div>
+            </div>
+            <p class="empty-basket-message" id="empty-basket-message" hidden>
+              Your basket is empty. Visit the store to add essentials before checkout.
+            </p>
+          </section>
+        </div>
+
+        <aside class="pickup-pass" aria-labelledby="pickup-pass-title">
+          <p class="pickup-pass__eyebrow">Pickup pass</p>
+          <h2 id="pickup-pass-title">See you downstairs.</h2>
+          <p class="pickup-pass__intro">
+            Show this pass to the store attendant. Only confirmed items can leave the store.
+          </p>
+
+          <p class="pickup-status" id="pickup-status" aria-live="polite">
+            Complete checkout to generate your pickup pass.
+          </p>
+
+          <div class="pickup-id-card">
+            <p>Pickup ID</p>
+            <strong id="pickup-id">KS-----</strong>
+            <span id="pickup-order-reference">Your ID will appear here after checkout.</span>
+            <span id="pickup-student-details">Student and room details appear here.</span>
+          </div>
+
+          <section class="pickup-checklist" aria-labelledby="pickup-checklist-title">
+            <h3 id="pickup-checklist-title">Paid item checklist</h3>
+            <ul id="pickup-items">
+              <li class="pickup-checklist__empty">Your confirmed items will appear here.</li>
+            </ul>
+          </section>
+
+          <div class="pickup-location">
+            <strong>Pick up at the Katonga Supermarket counter</strong>
+            <p>Nkozi - Katonga Hostel. Mon-Sun, 8:00 AM - 11:00 PM.</p>
+          </div>
+
+          <button class="button button--pass" id="save-pickup-id" type="button" disabled>
+            Save Pickup ID
+          </button>
+          <p class="pickup-pass__footnote">
+            The attendant checks your items and marks the order collected.
+          </p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-brand" aria-label="About Katonga Supermarket">
+          <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+            <span class="visually-hidden">Katonga Supermarket</span>
+          </a>
+          <p>Small budgets. Big campus energy.</p>
+        </section>
+        <section class="footer-column" aria-labelledby="find-us-title">
+          <h2 id="find-us-title">Find Us</h2>
+          <p>Nkozi - Katonga Hostel</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hours-title">
+          <h2 id="hours-title">Opening Hours</h2>
+          <p>Mon-Sun: 8:00 AM - 11:00 PM</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hello-title">
+          <h2 id="hello-title">Say Hello</h2>
+          <p><a href="tel:+256393236714">0393 236 714</a></p>
+          <p><a href="tel:+256702982003">0702 982 003</a></p>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Katonga Supermarket. All rights reserved.</p>
+        <p>Developer: Asiimawe Rodrick Pablo | Reg No: 2026-B071-10514</p>
+      </div>
+    </footer>
+  </body>
+</html>

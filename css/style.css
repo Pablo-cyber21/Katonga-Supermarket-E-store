@@ -1,0 +1,287 @@
+/* Homepage layout and responsive styles for the hero, benefits, packs, and wallet banner. */
+.home-main {
+  padding-block: 1rem 3rem;
+}
+
+.hero {
+  display: grid;
+  overflow: hidden;
+  border: 1px solid #e6ddf7;
+  border-radius: var(--radius-card);
+  background: var(--color-purple-100);
+  box-shadow: var(--shadow-card);
+}
+
+.hero-copy {
+  padding: 1.4rem 1.2rem 0.9rem;
+}
+
+.hero .eyebrow {
+  margin-bottom: 0.55rem;
+  font-size: 0.68rem;
+  letter-spacing: 0.11em;
+}
+
+.hero h1 {
+  max-width: 11ch;
+  margin-bottom: 0.7rem;
+  color: var(--color-purple-900);
+  font-size: clamp(2.2rem, 8.5vw, 3rem);
+  letter-spacing: -0.045em;
+}
+
+.hero-copy > p:not(.eyebrow) {
+  max-width: 38rem;
+  margin-bottom: 1rem;
+  color: var(--color-muted);
+  font-size: 0.95rem;
+}
+
+.button-row {
+  display: grid;
+  gap: 0.55rem;
+}
+
+.hero-visual {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  margin: 0;
+  padding: 0 1.2rem 1.2rem;
+  background: var(--color-purple-100);
+}
+
+.hero-visual img {
+  width: 100%;
+  max-height: 25rem;
+  border-radius: 0.85rem;
+  object-fit: contain;
+}
+
+.hero-visual figcaption {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.4rem;
+  background: var(--color-white);
+  color: var(--color-purple-950);
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
+.hero .hero-note {
+  margin: 0.7rem 0 0;
+  color: var(--color-purple-900);
+  font-size: 0.74rem;
+  font-weight: 700;
+}
+
+.section {
+  margin-top: 2.4rem;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.7rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  margin-bottom: 0;
+  color: var(--color-purple-900);
+  font-size: clamp(1.4rem, 5vw, 2rem);
+  letter-spacing: -0.035em;
+}
+
+.section-heading p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+}
+
+.text-link {
+  flex: 0 0 auto;
+  color: var(--color-purple-900);
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.card-grid {
+  display: grid;
+  gap: 1rem;
+}
+
+.info-card,
+.pack-card {
+  padding: 1rem;
+  border: 1px solid #f0edf5;
+  border-radius: 0.9rem;
+  background: var(--color-white);
+  box-shadow: 0 0.5rem 1.3rem rgb(46 16 101 / 4%);
+}
+
+.card-number {
+  display: block;
+  margin-bottom: 0.55rem;
+  color: var(--color-purple-700);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.info-card h3,
+.pack-card h3 {
+  margin-bottom: 0.4rem;
+  color: var(--color-purple-900);
+  font-size: 1.03rem;
+}
+
+.info-card p,
+.pack-card p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.83rem;
+}
+
+.pack-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  padding: 0.7rem;
+}
+
+.pack-card__image {
+  display: block;
+  width: 100%;
+  height: 10rem;
+  border-radius: 0.55rem;
+  background: var(--color-purple-100);
+  object-fit: contain;
+}
+
+.pack-card__details {
+  width: 100%;
+}
+
+.pack-card .pack-card__label {
+  margin-bottom: 0.35rem;
+  color: var(--color-purple-700);
+  font-size: 0.62rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pack-card__footer {
+  display: flex;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.pack-card .button {
+  min-height: 2.35rem;
+  padding: 0.45rem 0.75rem;
+  font-size: 0.78rem;
+}
+
+.pack-card .pack-card__price {
+  color: var(--color-purple-900);
+  font-size: 0.98rem;
+  font-weight: 800;
+}
+
+.cta-banner {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 1.2rem;
+  border-radius: 0.9rem;
+  background: var(--color-yellow);
+}
+
+.cta-banner h2 {
+  max-width: 16ch;
+  margin-bottom: 0.4rem;
+  color: var(--color-purple-950);
+  font-size: 1.45rem;
+}
+
+.cta-banner p {
+  margin-bottom: 0;
+  color: #493c08;
+  font-size: 0.85rem;
+}
+
+@media (min-width: 42rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(17rem, 0.8fr);
+    align-items: center;
+    gap: 1rem;
+    padding: 1.4rem;
+  }
+
+  .hero-copy {
+    padding: 0;
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+    font-size: clamp(2.4rem, 4vw, 3.5rem);
+  }
+
+  .button-row {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .hero-visual {
+    width: min(100%, 17.25rem);
+    min-height: 0;
+    max-width: 100%;
+    padding: 0;
+    justify-content: center;
+    justify-self: center;
+  }
+
+  .card-grid--three {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .pack-card__image {
+    height: 8rem;
+  }
+
+  .cta-banner {
+    flex-direction: row;
+    align-items: center;
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1fr) minmax(19rem, 0.75fr);
+    gap: 2rem;
+    padding: 1.8rem 2rem;
+  }
+
+  .hero-visual img {
+    max-height: 23rem;
+  }
+
+  .hero-visual figcaption {
+    background: var(--color-yellow);
+  }
+
+  .pack-card__image {
+    height: 7rem;
+  }
+}

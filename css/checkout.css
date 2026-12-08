@@ -1,0 +1,464 @@
+/* Checkout steps, student form, order summary, and pickup-pass presentation. */
+.checkout-main {
+  padding-top: 1.5rem;
+}
+
+.checkout-heading .page-intro {
+  margin-bottom: 1.1rem;
+}
+
+.checkout-steps {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0 0 1.25rem;
+  padding: 0.65rem 0.8rem;
+  border-radius: 0.65rem;
+  background: var(--color-purple-100);
+  color: var(--color-purple-900);
+  list-style: none;
+}
+
+.checkout-step {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  gap: 0.35rem;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+
+.checkout-step span {
+  display: grid;
+  width: 1.45rem;
+  height: 1.45rem;
+  flex: 0 0 auto;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--color-white);
+  font-size: 0.72rem;
+}
+
+.checkout-step--complete,
+.checkout-step--current {
+  color: var(--color-purple-900);
+}
+
+.checkout-step--complete span,
+.checkout-step--current span {
+  background: var(--color-purple-700);
+  color: var(--color-white);
+}
+
+.checkout-layout {
+  display: grid;
+  align-items: start;
+  gap: 1rem;
+}
+
+.checkout-main-column {
+  display: grid;
+  gap: 1rem;
+}
+
+.checkout-card {
+  padding: 1.2rem;
+  border: 1px solid #f0edf5;
+  border-radius: 1rem;
+  background: var(--color-white);
+  box-shadow: 0 0.5rem 1.5rem rgb(46 16 101 / 5%);
+}
+
+.card-heading {
+  margin-bottom: 1rem;
+}
+
+.card-heading h2 {
+  margin-bottom: 0.25rem;
+  color: var(--color-purple-950);
+  font-size: 1.25rem;
+}
+
+.card-heading p {
+  margin-bottom: 0;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.form-grid {
+  display: grid;
+  gap: 0.85rem;
+}
+
+.form-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.form-field label,
+.payment-options legend {
+  color: var(--color-purple-950);
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+
+.form-field input {
+  width: 100%;
+  min-height: 2.8rem;
+  padding: 0.65rem 0.75rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-purple-50);
+  color: var(--color-purple-950);
+}
+
+.form-field input::placeholder {
+  color: #817a93;
+  opacity: 1;
+}
+
+.payment-options {
+  margin: 1.1rem 0 0;
+  padding: 0;
+  border: 0;
+}
+
+.payment-options legend {
+  margin-bottom: 0.55rem;
+}
+
+.payment-options__choices {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.payment-choice {
+  display: flex;
+  min-height: 2.8rem;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.55rem;
+  background: var(--color-purple-50);
+  color: var(--color-purple-950);
+  font-size: 0.88rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.payment-choice:has(input:checked) {
+  border-color: #c4b5fd;
+  background: var(--color-purple-100);
+}
+
+.payment-choice input {
+  accent-color: var(--color-purple-700);
+}
+
+.payment-notice {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 0.9rem;
+  padding: 0.75rem;
+  border-radius: 0.6rem;
+  background: var(--color-purple-100);
+  color: var(--color-purple-900);
+  font-size: 0.83rem;
+}
+
+.payment-notice span {
+  color: var(--color-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: stretch;
+  gap: 0.75rem;
+  margin-top: 0.9rem;
+}
+
+.form-actions .button {
+  width: 100%;
+}
+
+.text-action {
+  color: var(--color-purple-700);
+  font-size: 0.88rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.text-action:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.form-note {
+  margin: 0.75rem 0 0;
+  color: var(--color-muted);
+  font-size: 0.78rem;
+}
+
+.summary-items {
+  display: grid;
+  gap: 0.65rem;
+}
+
+.summary-line {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.summary-line strong {
+  color: var(--color-purple-950);
+  font-weight: 700;
+  text-align: right;
+}
+
+.summary-totals {
+  display: grid;
+  gap: 0.55rem;
+  margin-top: 1rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid var(--color-border);
+}
+
+.summary-totals > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  color: var(--color-muted);
+  font-size: 0.88rem;
+}
+
+.summary-totals strong {
+  color: var(--color-purple-950);
+}
+
+.summary-totals .summary-total {
+  color: var(--color-purple-950);
+  font-weight: 800;
+}
+
+.empty-basket-message {
+  margin: 1rem 0 0;
+  padding: 0.75rem;
+  border-radius: 0.55rem;
+  background: #fff8cc;
+  color: var(--color-purple-950);
+  font-size: 0.88rem;
+}
+
+.pickup-pass {
+  padding: 1.2rem;
+  border-radius: 1rem;
+  background: var(--color-purple-900);
+  color: var(--color-white);
+}
+
+.pickup-pass__eyebrow {
+  margin-bottom: 0.8rem;
+  color: var(--color-yellow);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+}
+
+.pickup-pass h2 {
+  margin-bottom: 0.55rem;
+  font-size: 1.65rem;
+}
+
+.pickup-pass__intro,
+.pickup-pass__footnote {
+  color: #e8defc;
+  font-size: 0.82rem;
+}
+
+.pickup-status {
+  margin: 0 0 0.85rem;
+  padding: 0.65rem;
+  border-radius: 0.55rem;
+  background: #432080;
+  color: #f0e9ff;
+  font-size: 0.82rem;
+  text-align: center;
+}
+
+.pickup-status--verified {
+  background: var(--color-yellow);
+  color: var(--color-purple-950);
+  font-weight: 800;
+}
+
+.pickup-status--pending {
+  background: #fff3cd;
+  color: #563d00;
+  font-weight: 700;
+}
+
+.pickup-id-card {
+  display: grid;
+  gap: 0.2rem;
+  padding: 0.9rem;
+  border-radius: 0.65rem;
+  background: var(--color-white);
+  color: var(--color-purple-950);
+}
+
+.pickup-id-card p {
+  margin: 0;
+  color: var(--color-purple-700);
+  font-size: 0.67rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.pickup-id-card strong {
+  font-size: clamp(2rem, 8vw, 2.6rem);
+  letter-spacing: -0.04em;
+  line-height: 1.15;
+}
+
+.pickup-id-card span {
+  font-size: 0.78rem;
+}
+
+.pickup-checklist {
+  margin-top: 1rem;
+}
+
+.pickup-checklist h3 {
+  margin-bottom: 0.55rem;
+  color: var(--color-yellow);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.pickup-checklist ul {
+  display: grid;
+  gap: 0.45rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pickup-checklist li {
+  display: flex;
+  gap: 0.45rem;
+  color: #f4edff;
+  font-size: 0.84rem;
+}
+
+.pickup-checklist li::before {
+  content: "✓";
+  color: var(--color-yellow);
+  font-weight: 800;
+}
+
+.pickup-checklist .pickup-checklist__empty::before {
+  content: "";
+}
+
+.pickup-location {
+  margin-top: 1rem;
+  padding: 0.8rem;
+  border-radius: 0.6rem;
+  background: #432080;
+  color: var(--color-white);
+  font-size: 0.83rem;
+}
+
+.pickup-location p {
+  margin: 0.2rem 0 0;
+  color: #e8defc;
+  font-size: 0.76rem;
+}
+
+.button--pass {
+  width: 100%;
+  margin-top: 0.85rem;
+  background: var(--color-white);
+  color: var(--color-purple-900);
+}
+
+.button--pass:hover {
+  background: var(--color-purple-100);
+  color: var(--color-purple-900);
+}
+
+.pickup-pass__footnote {
+  margin: 0.7rem 0 0;
+  font-size: 0.73rem;
+}
+
+@media (min-width: 42rem) {
+  .checkout-main {
+    padding-top: 2.25rem;
+  }
+
+  .checkout-steps {
+    gap: 1rem;
+    padding-inline: 1rem;
+  }
+
+  .checkout-step {
+    flex: 0 0 auto;
+    font-size: 0.85rem;
+  }
+
+  .form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .form-field--wide {
+    grid-column: 1 / -1;
+  }
+
+  .payment-options__choices {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  .form-actions {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .form-actions .button {
+    width: auto;
+  }
+
+  .pickup-pass {
+    padding: 1.5rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .checkout-layout {
+    grid-template-columns: minmax(0, 1fr) 21rem;
+    gap: 1.25rem;
+  }
+
+  .checkout-main-column {
+    gap: 1.15rem;
+  }
+
+  .checkout-card {
+    padding: 1.4rem;
+  }
+
+  .pickup-pass {
+    position: sticky;
+    top: 1rem;
+  }
+}

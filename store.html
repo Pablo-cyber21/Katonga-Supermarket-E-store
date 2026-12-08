@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Shop hostel packs, breakfast, snacks, groceries, and toiletries at Katonga Supermarket in Nkozi."
+    >
+    <meta name="theme-color" content="#2E1065">
+    <title>Store | Katonga Supermarket</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/store.css">
+    <script src="js/app.js" defer></script>
+    <script src="js/store.js" defer></script>
+  </head>
+  <body>
+    <!-- Store page sections: catalog filters, product grid, wallet, and basket. -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Katonga Supermarket home">
+          <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+          <span class="visually-hidden">Katonga Supermarket</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html">Home</a>
+          <a href="store.html" aria-current="page">Store</a>
+          <a href="checkout.html">Checkout</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-status" aria-label="Your account">
+          <span class="status-pill status-pill--wallet" data-wallet-balance>
+            Wallet: UGX 25,000
+          </span>
+          <span class="status-pill" data-cart-count>Cart: 0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content store-main">
+      <section class="store-heading" aria-labelledby="store-title">
+        <p class="eyebrow">The hostel shelf</p>
+        <h1 class="page-title" id="store-title">What's on your list?</h1>
+        <p class="page-intro">Everyday essentials, without the outside-canteen prices.</p>
+      </section>
+
+      <section class="store-controls" aria-label="Find products">
+        <div class="store-search">
+          <label class="visually-hidden" for="product-search">Search products and packs</label>
+          <input
+            id="product-search"
+            type="search"
+            placeholder="Search products, packs or essentials..."
+            autocomplete="off"
+            aria-controls="product-grid"
+          >
+          <span class="search-hint" aria-hidden="true">Live search</span>
+        </div>
+
+        <div class="category-filters" role="group" aria-label="Filter products by category">
+          <button class="filter-button is-active" type="button" data-category="all" aria-pressed="true">All</button>
+          <button class="filter-button" type="button" data-category="packs" aria-pressed="false">Hostel Packs</button>
+          <button class="filter-button" type="button" data-category="breakfast" aria-pressed="false">Breakfast &amp; Cereals</button>
+          <button class="filter-button" type="button" data-category="snacks" aria-pressed="false">Snacks &amp; Drinks</button>
+          <button class="filter-button" type="button" data-category="groceries" aria-pressed="false">Groceries &amp; Cooking</button>
+          <button class="filter-button" type="button" data-category="toiletries" aria-pressed="false">Toiletries &amp; Care</button>
+        </div>
+      </section>
+
+      <div class="store-layout">
+        <section class="catalog" aria-labelledby="catalog-title">
+          <div class="catalog-heading">
+            <h2 class="visually-hidden" id="catalog-title">Student essentials</h2>
+            <p id="catalog-count" aria-live="polite">Loading products...</p>
+            <span>In stock today</span>
+          </div>
+          <div class="product-grid" id="product-grid" aria-live="polite"></div>
+          <p class="no-products" id="no-products" hidden>
+            No products match that search. Try another name or category.
+          </p>
+        </section>
+
+        <aside class="wallet-panel" aria-labelledby="wallet-panel-title">
+          <h2 id="wallet-panel-title">Hostel Wallet &amp; Basket</h2>
+
+          <section class="wallet-balance-card" aria-labelledby="wallet-balance-title">
+            <p id="wallet-balance-title">Available balance</p>
+            <strong id="wallet-amount">UGX 25,000</strong>
+            <div class="top-up-options" aria-label="Add funds to your wallet">
+              <button type="button" data-top-up="5000">+ UGX 5,000</button>
+              <button type="button" data-top-up="10000">+ UGX 10,000</button>
+              <button type="button" data-top-up="20000">+ UGX 20,000</button>
+            </div>
+            <p class="wallet-feedback" id="wallet-feedback" role="status" aria-live="polite"></p>
+          </section>
+
+          <div class="basket-heading">
+            <h3>Your basket</h3>
+            <span id="basket-count">0 items</span>
+          </div>
+
+          <div class="basket-items" id="basket-items" aria-live="polite"></div>
+          <p class="empty-basket" id="empty-basket">Your basket is empty. Add an essential to get started.</p>
+
+          <dl class="basket-totals">
+            <div><dt>Pickup at Katonga Supermarket counter</dt><dd>Free</dd></div>
+            <div class="basket-total"><dt>Basket total</dt><dd id="basket-total">UGX 0</dd></div>
+          </dl>
+
+          <section class="budget-check" id="budget-check" aria-live="polite">
+            <h3 id="budget-title">Within your budget</h3>
+            <progress
+              class="budget-meter"
+              id="budget-meter"
+              aria-label="Basket share of wallet balance"
+              max="100"
+              value="0"
+            >0%</progress>
+            <p id="budget-message">Add items to see your remaining wallet balance.</p>
+          </section>
+
+          <a class="button checkout-link" id="checkout-link" href="checkout.html">
+            Proceed to Checkout &amp; Pickup <span aria-hidden="true">→</span>
+          </a>
+          <p class="pickup-note">Pick up at the Katonga Supermarket counter.<br>No delivery fee. No extra trip.</p>
+        </aside>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-brand" aria-label="About Katonga Supermarket">
+          <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+            <span class="visually-hidden">Katonga Supermarket</span>
+          </a>
+          <p>Small budgets. Big campus energy.</p>
+        </section>
+        <section class="footer-column" aria-labelledby="find-us-title">
+          <h2 id="find-us-title">Find Us</h2>
+          <p>Nkozi - Katonga Hostel</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hours-title">
+          <h2 id="hours-title">Opening Hours</h2>
+          <p>Mon-Sun: 8:00 AM - 11:00 PM</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hello-title">
+          <h2 id="hello-title">Say Hello</h2>
+          <p><a href="tel:+256393236714">0393 236 714</a></p>
+          <p><a href="tel:+256702982003">0702 982 003</a></p>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Katonga Supermarket. All rights reserved.</p>
+        <p>Developer: Asiimawe Rodrick Pablo | Reg No: 2026-B071-10514</p>
+      </div>
+    </footer>
+  </body>
+</html>
