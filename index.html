@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta
+      name="description"
+      content="Shop student-friendly groceries, snacks, and hostel essentials at Katonga Supermarket in Nkozi."
+    >
+    <meta name="theme-color" content="#2E1065">
+    <title>Katonga Supermarket | Student prices, hostel convenience</title>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/app.js" defer></script>
+  </head>
+  <body>
+    <!-- Home page sections: hero, student benefits, featured packs, and wallet callouts. -->
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="index.html" aria-label="Katonga Supermarket home">
+          <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+          <span class="visually-hidden">Katonga Supermarket</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main navigation">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="store.html">Store</a>
+          <a href="checkout.html">Checkout</a>
+          <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="header-status" aria-label="Your account">
+          <span class="status-pill status-pill--wallet" data-wallet-balance>
+            Wallet: UGX 25,000
+          </span>
+          <span class="status-pill" data-cart-count>Cart: 0</span>
+        </div>
+      </div>
+    </header>
+
+    <main class="main-content home-main">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">The campus budget's best friend</p>
+          <h1 id="hero-title">Less spending. More student living.</h1>
+          <p>
+            Skip the canteen markup. Stock up on everyday essentials, save with
+            student packs, and pick up right at your hostel.
+          </p>
+          <div class="button-row">
+            <a class="button" href="store.html">Shop Essentials</a>
+            <button class="button button--secondary" type="button" data-wallet-topup>
+              Top Up Wallet
+            </button>
+          </div>
+          <p class="hero-note">Walk downstairs. Pick up. Get back to your day.</p>
+        </div>
+        <figure class="hero-visual">
+          <img
+            src="images/hero-poster.jpeg"
+            alt="Katonga Supermarket poster showing a student with groceries, student offers, and the Nkozi hostel location"
+          >
+          <figcaption>Student prices. Zero extra trips.</figcaption>
+        </figure>
+      </section>
+
+      <section class="section" aria-labelledby="closer-title">
+        <div class="section-heading">
+          <h2 id="closer-title">A little closer. A lot easier.</h2>
+        </div>
+        <div class="card-grid card-grid--three">
+          <article class="info-card">
+            <span class="card-number">01</span>
+            <h3>Student-friendly prices</h3>
+            <p>Essentials that work with your weekly budget, not against it.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-number">02</span>
+            <h3>Right at your hostel</h3>
+            <p>Shop between lectures. Pick up at the Katonga Supermarket counter.</p>
+          </article>
+          <article class="info-card">
+            <span class="card-number">03</span>
+            <h3>Your wallet, in control</h3>
+            <p>Top up once, track your basket, and see what's left.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="section" aria-labelledby="packs-title">
+        <div class="section-heading section-heading--spread">
+          <h2 id="packs-title">Packs for real life</h2>
+          <a class="text-link" href="store.html">Explore all packs <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="card-grid card-grid--three">
+          <article class="pack-card">
+            <img
+              class="pack-card__image"
+              src="images/exam_night_pack_picture.jpg"
+              alt="Study snack packets arranged beside a notebook for late-night revision"
+              loading="lazy"
+            >
+            <div class="pack-card__details">
+              <p class="pack-card__label">Late-night fuel</p>
+              <h3>Exam Night Pack</h3>
+              <p>Noodles + juice + crisps</p>
+            </div>
+            <div class="pack-card__footer">
+              <p class="pack-card__price">UGX 8,500</p>
+              <button
+                class="button"
+                type="button"
+                data-cart-add
+                data-product-id="exam-night-pack"
+                data-product-name="Exam Night Pack"
+                data-product-price="8500"
+              >
+                Add Pack
+              </button>
+            </div>
+          </article>
+          <article class="pack-card">
+            <img
+              class="pack-card__image"
+              src="images/breakfast_image.jpg"
+              alt="Person preparing a bowl of breakfast cereal"
+              loading="lazy"
+            >
+            <div class="pack-card__details">
+              <p class="pack-card__label">Morning sorted</p>
+              <h3>Breakfast Pack</h3>
+              <p>Bread + milk + bananas</p>
+            </div>
+            <div class="pack-card__footer">
+              <p class="pack-card__price">UGX 7,000</p>
+              <button
+                class="button"
+                type="button"
+                data-cart-add
+                data-product-id="breakfast-pack"
+                data-product-name="Breakfast Pack"
+                data-product-price="7000"
+              >
+                Add Pack
+              </button>
+            </div>
+          </article>
+          <article class="pack-card">
+            <img
+              class="pack-card__image"
+              src="images/toiletries.jpg"
+              alt="Soap bars and toothbrushes arranged with toiletries"
+              loading="lazy"
+            >
+            <div class="pack-card__details">
+              <p class="pack-card__label">Fresh start</p>
+              <h3>Toiletries Kit</h3>
+              <p>Toothpaste + brush + soap</p>
+            </div>
+            <div class="pack-card__footer">
+              <p class="pack-card__price">UGX 9,000</p>
+              <button
+                class="button"
+                type="button"
+                data-cart-add
+                data-product-id="toiletries-kit"
+                data-product-name="Toiletries Kit"
+                data-product-price="9000"
+              >
+                Add Pack
+              </button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section cta-banner" aria-labelledby="budget-title">
+        <div>
+          <h2 id="budget-title">Your week, already budgeted.</h2>
+          <p>Add funds to your Hostel Wallet and shop with less hassle.</p>
+        </div>
+        <button class="button" type="button" data-wallet-topup>
+          Top Up Wallet
+        </button>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <section class="footer-brand" aria-label="About Katonga Supermarket">
+          <a class="brand" href="index.html">
+            <img src="images/logo.png" alt="Katonga Supermarket purple and orange shopping-cart logo">
+            <span class="visually-hidden">Katonga Supermarket</span>
+          </a>
+          <p>Small budgets. Big campus energy.</p>
+        </section>
+        <section class="footer-column" aria-labelledby="find-us-title">
+          <h2 id="find-us-title">Find Us</h2>
+          <p>Nkozi - Katonga Hostel</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hours-title">
+          <h2 id="hours-title">Opening Hours</h2>
+          <p>Mon-Sun: 8:00 AM - 11:00 PM</p>
+        </section>
+        <section class="footer-column" aria-labelledby="hello-title">
+          <h2 id="hello-title">Say Hello</h2>
+          <p><a href="tel:+256393236714">0393 236 714</a></p>
+          <p><a href="tel:+256702982003">0702 982 003</a></p>
+          <p><a href="https://api.whatsapp.com/send?phone=256702082003&amp;text=Hello%20Katonga%20Supermarket%2C%20I%20would%20like%20to%20inquire%20about%20your%20products." target="_blank" rel="noopener noreferrer">WhatsApp: +256702082003</a></p>
+        </section>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2026 Katonga Supermarket. All rights reserved.</p>
+        <p>Developer: Asiimawe Rodrick Pablo | Reg No: 2026-B071-10514</p>
+      </div>
+    </footer>
+  </body>
+</html>
